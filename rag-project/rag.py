@@ -94,43 +94,14 @@ chunk_embeddings = list(embedding_model.embed(chunks))
 vector_store = []
 update_vector_store(vector_store, chunks, chunk_embeddings, source_file)
 
-query = "Why is a gradual approach useful when modernizing a company's technology?"
+
+print("\n-------------Ask a question related to the doc-------------")
+query = input()
 
 top_k_data = retrieve(query, vector_store, embedding_model, k)
 context = build_context(top_k_data)
 
+
+print("\n-------------Most relevant data from the document-------------\n")
 print(context)
-
-
-
-
-
-
-
-
-
-
-
-
-# print(chunk_embeddings)
-
-# print(type(chunk_embeddings))
-
-# print(len(chunks))
-# print(len(chunk_embeddings))
-
-# This particular model produces a 384-dimensional embedding
-# print(chunks[0])
-# print(chunk_embeddings[0])
-
-# User question
-#       ↓
-# Question embedding
-#       ↓
-# Compare with every chunk embedding
-#       ↓
-# Similarity score
-#       ↓
-# Sort by score
-#       ↓
-# Top-K chunks
+print("-----------------------------------------------------------------")
